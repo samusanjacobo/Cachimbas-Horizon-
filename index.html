@@ -102,6 +102,7 @@
     gap: 10px;
     margin-bottom: 22px;
   }
+  .search-wrap{ position: relative; }
   .toolbar .search-wrap{ flex:1; margin-bottom:0; }
 
   #addBtn{
@@ -367,6 +368,8 @@
   td.tabaco{ font-weight: 600; color: #fff; }
   td.sabor{ color: var(--smoke); }
   td.sabor.empty{ color: var(--smoke-dim); font-style: italic; }
+  td.marca{ color: var(--amber); font-size: 13.5px; }
+  td.marca.empty{ color: var(--line); }
 
   .cat-pill{
     display:inline-flex;
@@ -399,7 +402,59 @@
   }
   footer b{ color: var(--ember); }
 
+  /* Base de datos: acciones, barra de sincronización */
+  td.acc{ width: 86px; text-align:right; white-space:nowrap; }
+  .row-btn{
+    width:30px; height:30px;
+    display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid transparent; border-radius:8px;
+    background:transparent; color: var(--smoke-dim);
+    cursor:pointer; transition: all .15s;
+  }
+  .row-btn svg{ width:15px; height:15px; pointer-events:none; }
+  .row-btn:hover{ border-color: var(--line); color: var(--ember); background: rgba(255,122,60,.08); }
+  .row-btn.del:hover{ color: var(--berry); background: rgba(226,92,122,.08); }
+
+  .db-bar{
+    display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+    margin-bottom: 18px; padding: 10px 14px;
+    border:1px solid var(--line); border-radius: var(--radius);
+    background: var(--bg-2);
+    font-family:'JetBrains Mono', monospace; font-size: 12px; color: var(--smoke-dim);
+  }
+  .db-bar .status{ flex:1; min-width: 180px; display:flex; align-items:center; gap:8px; }
+  .db-bar .status .led{ width:8px; height:8px; border-radius:50%; background: var(--lime); flex:none; }
+  .db-bar.dirty .status .led{ background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+  .db-bar.dirty .status{ color: var(--amber); }
+  .db-btn{
+    padding: 7px 12px; border-radius: 8px;
+    border:1px solid var(--line); background: var(--card); color: var(--smoke);
+    font-family:'Inter', sans-serif; font-weight:600; font-size: 12.5px;
+    cursor:pointer; transition: all .15s;
+  }
+  .db-btn:hover{ border-color: var(--ember-dim); color: var(--ember); }
+  .db-btn.primary{ background: var(--ember); border-color: var(--ember); color:#1a1512; }
+  .db-btn.primary:hover{ opacity:.9; color:#1a1512; }
+  .db-btn[hidden]{ display:none; }
+  .db-btn:disabled{ opacity:.5; cursor:wait; }
+  .hint{ font-size: 12px; color: var(--smoke-dim); line-height:1.5; margin: -4px 0 14px; }
+  .hint a{ color: var(--ember); }
+  .modal .danger-link{
+    background:none; border:none; padding:0; margin-top:14px;
+    color: var(--berry); font-size: 12.5px; cursor:pointer; font-family:'Inter',sans-serif;
+  }
+  .toast{
+    position: fixed; left:50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: var(--card); border:1px solid var(--line); color: var(--smoke);
+    padding: 11px 16px; border-radius: 10px; font-size: 13.5px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    opacity:0; pointer-events:none; transition: all .25s; z-index: 200; max-width: 90vw;
+  }
+  .toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
+  .toast.err{ border-color: var(--berry); color: var(--berry); }
+
   @media (max-width: 680px){
+    td.acc{ width:auto; text-align:left; margin-top: 8px; }
     thead{ display:none; }
     table, tbody, tr, td{ display:block; width:100%; }
     tbody tr{
@@ -423,6 +478,8 @@
     }
     td.num{ display:none; }
     td.sabor{ margin-top: 4px; }
+    td.marca{ font-size: 12.5px; margin-top: 2px; }
+    td.marca.empty{ display:none; }
     td.cat{ margin-top: 6px; }
   }
 </style>
@@ -441,7 +498,7 @@
   <div class="toolbar">
     <div class="search-wrap">
       <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <input id="search" type="text" placeholder="Busca un tabaco o un sabor… (ej. “fresa”, “Big Boy”, “limón”)" autocomplete="off">
+      <input id="search" type="text" placeholder="Busca un tabaco, marca o sabor… (ej. “fresa”, “Big Boy”, “limón”)" autocomplete="off">
       <button id="clearSearch" type="button" aria-label="Borrar búsqueda" title="Borrar búsqueda">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
@@ -452,11 +509,21 @@
     </button>
   </div>
 
+  <div class="db-bar" id="dbBar">
+    <span class="status"><span class="led"></span><span id="dbStatus">Cargando base de datos…</span></span>
+    <button class="db-btn primary" id="publishBtn" type="button" hidden>Publicar en GitHub</button>
+    <button class="db-btn" id="discardBtn" type="button" hidden>Descartar cambios</button>
+    <button class="db-btn" id="exportBtn" type="button">Exportar JSON</button>
+    <button class="db-btn" id="importBtn" type="button">Importar</button>
+    <button class="db-btn" id="settingsBtn" type="button" title="Conexión con GitHub">⚙</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+
   <div class="tabs" id="tabs"></div>
 
   <div class="meta-row">
     <span id="resultCount">— resultados</span>
-    <span>nº · tabaco · sabor equivalente · familia</span>
+    <span>nº · tabaco · marca · sabor · familia</span>
   </div>
 
   <div class="table-card">
@@ -465,8 +532,10 @@
         <tr>
           <th>Nº</th>
           <th>Tabaco</th>
+          <th>Marca</th>
           <th>Sabor equivalente</th>
           <th>Familia</th>
+          <th></th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
@@ -484,11 +553,16 @@
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
-    <h2>Añadir sabor</h2>
-    <p class="modal-sub">Se guarda en este navegador, sumándose a la tabla de equivalencias.</p>
+    <h2 id="modalTitle">Añadir sabor</h2>
+    <p class="modal-sub">Se guarda al momento en este navegador. Pulsa “Publicar en GitHub” para que lo vea todo el mundo.</p>
     <div class="field">
       <label for="newTabaco">Nombre del tabaco</label>
       <input id="newTabaco" type="text" placeholder="ej. Tangiers Cane Mint">
+    </div>
+    <div class="field">
+      <label for="newMarca">Marca <span style="text-transform:none;letter-spacing:0">(opcional)</span></label>
+      <input id="newMarca" type="text" placeholder="ej. Tangiers" list="marcasList" autocomplete="off">
+      <datalist id="marcasList"></datalist>
     </div>
     <div class="field">
       <label for="newSabor">Sabor equivalente</label>
@@ -512,86 +586,104 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="settingsOverlay">
+  <div class="modal">
+    <h2>Conexión con GitHub</h2>
+    <p class="modal-sub">Para publicar cambios, la página guarda <code>tabacos.json</code> directamente en tu repositorio.</p>
+    <div class="field">
+      <label for="ghRepo">Repositorio (usuario/repo)</label>
+      <input id="ghRepo" type="text" placeholder="samusanjacobo/Cachimbas-Horizon-">
+    </div>
+    <div class="field">
+      <label for="ghBranch">Rama</label>
+      <input id="ghBranch" type="text" placeholder="main">
+    </div>
+    <div class="field">
+      <label for="ghToken">Token de acceso</label>
+      <input id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off">
+    </div>
+    <p class="hint">Crea un <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">token fine-grained</a> solo para este repositorio con permiso <b>Contents: Read and write</b>. Se guarda únicamente en este navegador.</p>
+    <div class="modal-actions">
+      <button id="cancelSettings" type="button" class="db-btn">Cancelar</button>
+      <button id="saveSettings" type="button" class="db-btn primary">Guardar</button>
+    </div>
+    <button id="forgetToken" type="button" class="danger-link">Olvidar token en este navegador</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const DATA = [
-  [1,"Uff","Sandía","afrutado"],
-  [2,"Blue Yellow","Arándanos frío","afrutado"],
-  [3,"Big Boy","Sandía menta","afrutado"],
-  [4,"Huracán","Frambuesa (con jazmín)","afrutado"],
-  [5,"Tokio","Lichi","afrutado"],
-  [6,"Filomena","Frutos rojos con hielo","afrutado"],
-  [7,"Big Blue","Arándano (blueberry)","afrutado"],
-  [8,"Love 66","Fresa con nata","afrutado"],
-  [9,"Carnival","Cóctel de frutas dulces","afrutado"],
-  [10,"Euphoria","Melón","afrutado"],
-  [11,"Mi Amor","Piña, mango, menta","afrutado"],
-  [12,"Hawaii","Piña, coco y frutas tropicales","afrutado"],
-  [13,"Is Cactus","Higo chumbo (cactus)","afrutado"],
-  [14,"Golden Eye","Melocotón y albaricoque","afrutado"],
-  [15,"Pananino","Plátano con nata","afrutado"],
-  [16,"Jerry Bear","Gominolas (ositos)","reposteria"],
-  [17,"Banana Band","Plátano","afrutado"],
-  [18,"Beach with a Peach","Melocotón (durazno)","afrutado"],
-  [19,"Habibo","Gominolas (mix dulce)","reposteria"],
-  [20,"Calippo Red Fresa","Fresa helada","afrutado"],
-  [21,"Chaobella","Fresa ácida","afrutado"],
-  [22,"Black Nana","Uva","afrutado"],
-  [23,"Sexysheba","Maracuyá","afrutado"],
-  [24,"Smurf Daddy","Chicle de frambuesa","reposteria"],
-  [25,"Miss Jossy","Frutos rojos dulces","afrutado"],
-  [26,"Eskimopa","Piña","afrutado"],
-  [27,"Tropido","Mango","afrutado"],
-  [28,"Cafayayo","Coco, almendras y base cremosa","reposteria"],
-  [29,"Eternal","Puro de vainilla","reposteria"],
-  [30,"Temptation","Fresas, choco blanco","reposteria"],
-  [31,"Winter Edition","Galleta mantequilla","reposteria"],
-  [32,"Capitán Pinto","Galleta","reposteria"],
-  [33,"Galactic","Leche condensada","reposteria"],
-  [34,"White Cake","Tarta de queso","reposteria"],
-  [35,"Moon Dream","Canela","especiado"],
-  [36,"Mentido","Batido de menta","reposteria"],
-  [37,"Wake Up","Gofre","reposteria"],
-  [38,"Lotus","Galleta Lotus (caramelo)","reposteria"],
-  [39,"Kekoko","Coco","reposteria"],
-  [40,"Optimus Leim","Lima y limón con frescor","citricos"],
-  [41,"Green Lean","Lima","citricos"],
-  [42,"Ringle Rangle","Amargo","especiado"],
-  [43,"Lemenciaga","Limón","citricos"],
-  [44,"Alien Twist","Limón","citricos"],
-  [45,"Lambada","Gofre caramelo","reposteria"],
-  [46,"Tinky Winky","Pomelo, lima, maracuyá, menta","citricos"],
-  [47,"Big Coral","Pomelo","citricos"],
-  [48,"Casper","Limón menta","citricos"],
-  [49,"Wild Punch","Kiwi","afrutado"],
-  [50,"Red Code","Chocolate","reposteria"],
-  [51,"Bacon","Bacón","otros"],
-  [52,"MM","Floral","otros"],
-  [53,"Pan Ras","Especiados","especiado"],
-  [54,"Island","Especiados","especiado"],
-  [55,"Shaka Shaka","Especiados","especiado"],
-  [56,"Tornado","Especiados","especiado"],
-  [57,"Masala","Especiados","especiado"],
-  [58,"Emonké","Especiados","especiado"],
-  [59,"Lano Fire","Especiados","especiado"],
-  [60,"Nana","Especiados","especiado"],
-  [61,"Indivisible","Especiados","especiado"],
-  [62,"Bre","Especiados","especiado"]
-];
+/* =========================================================
+   Base de datos de tabacos
+   - Fuente principal: tabacos.json (en el repositorio)
+   - Copia de trabajo: localStorage (cambios sin publicar)
+   - Publicar: escribe tabacos.json en GitHub vía API
+   ========================================================= */
+const DB_FILE = "tabacos.json";
+const LOCAL_KEY = "cachimbaHorizonDB_v1";       // {items, dirty, baseSha}
+const LEGACY_KEY = "cachimbaHorizonCustomFlavors"; // sabores añadidos con la versión antigua
+const GH_KEY = "cachimbaHorizonGitHub";         // {repo, branch, token}
+const DEFAULT_REPO = "samusanjacobo/Cachimbas-Horizon-";
 
-// Sabores añadidos por el usuario (persisten en este navegador)
-const STORAGE_KEY = "cachimbaHorizonCustomFlavors";
-let customData = [];
-try{
-  customData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-}catch(e){ customData = []; }
+const FALLBACK = []; // si se abre como archivo local sin servidor, la tabla saldrá vacía hasta importar el JSON
 
-function allData(){ return DATA.concat(customData); }
+let db = { items: [], dirty: false };
+let remoteItems = [];
 
-function saveCustomData(){
-  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(customData)); }
-  catch(e){ /* almacenamiento no disponible, se ignora */ }
+function store(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+function load(key){ try{ return JSON.parse(localStorage.getItem(key) || "null"); }catch(e){ return null; } }
+
+function clean(items){
+  return (Array.isArray(items) ? items : [])
+    .filter(x => x && x.tabaco)
+    .map(x => ({
+      id: Number(x.id) || 0,
+      tabaco: String(x.tabaco).trim(),
+      marca: String(x.marca || "").trim(),
+      sabor: String(x.sabor || "").trim(),
+      familia: CAT_LABEL[x.familia] ? x.familia : "otros"
+    }));
 }
 
+function nextId(){ return db.items.reduce((m, r) => Math.max(m, r.id), 0) + 1; }
+
+function persist(){ store(LOCAL_KEY, db); updateDbBar(); }
+
+async function initDB(){
+  try{
+    const res = await fetch(DB_FILE + "?v=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    remoteItems = clean(await res.json());
+  }catch(e){
+    remoteItems = clean(FALLBACK);
+  }
+
+  const local = load(LOCAL_KEY);
+  if (local && local.dirty && Array.isArray(local.items)){
+    db = { items: clean(local.items), dirty: true };
+  }else{
+    db = { items: remoteItems.map(x => ({...x})), dirty: false };
+  }
+
+  // Migrar sabores añadidos con la versión anterior de la página
+  const legacy = load(LEGACY_KEY);
+  if (Array.isArray(legacy) && legacy.length){
+    legacy.forEach(r => {
+      const [, tabaco, sabor, familia] = r;
+      if (!db.items.some(x => normalize(x.tabaco) === normalize(tabaco))){
+        db.items.push({ id: nextId(), tabaco, marca: "", sabor, familia });
+        db.dirty = true;
+      }
+    });
+    try{ localStorage.removeItem(LEGACY_KEY); }catch(e){}
+  }
+  persist();
+  renderTabs();
+  renderTable();
+}
+
+/* ---------- UI de la tabla ---------- */
 const CATEGORIES = [
   { key: "todos",      label: "Global",      dot: null },
   { key: "afrutado",   label: "Afrutado",    dot: "c-afrutado" },
@@ -619,17 +711,16 @@ const resultCount = document.getElementById("resultCount");
 const searchInput = document.getElementById("search");
 const clearBtn = document.getElementById("clearSearch");
 
-function updateClearBtn(){
-  clearBtn.style.display = query ? "flex" : "none";
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+
+function updateClearBtn(){ clearBtn.style.display = query ? "flex" : "none"; }
 
 function counts(){
   const c = {};
   CATEGORIES.forEach(cat => c[cat.key] = 0);
-  allData().forEach(row => {
-    c.todos++;
-    if (row[3]) c[row[3]] = (c[row[3]] || 0) + 1;
-  });
+  db.items.forEach(row => { c.todos++; c[row.familia] = (c[row.familia] || 0) + 1; });
   return c;
 }
 
@@ -642,7 +733,6 @@ function renderTabs(){
       <span class="count">${c[cat.key] || 0}</span>
     </button>
   `).join("");
-
   tabsEl.querySelectorAll(".tab").forEach(btn => {
     btn.addEventListener("click", () => {
       activeTab = btn.dataset.key;
@@ -653,22 +743,21 @@ function renderTabs(){
 }
 
 function normalize(s){
-  return (s || "").toString().toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return (s || "").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
+
+const ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+const ICON_DEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
 
 function renderTable(){
   const q = normalize(query);
-  const filtered = allData().filter(row => {
-    const [num, tabaco, sabor, cat] = row;
-    const matchesCat = activeTab === "todos" || cat === activeTab;
-    if (!matchesCat) return false;
+  const filtered = db.items.filter(row => {
+    if (activeTab !== "todos" && row.familia !== activeTab) return false;
     if (!q) return true;
-    return normalize(tabaco).includes(q) || normalize(sabor).includes(q) || normalize(CAT_LABEL[cat] || "").includes(q);
+    return normalize(row.tabaco).includes(q) || normalize(row.marca).includes(q) || normalize(row.sabor).includes(q) || normalize(CAT_LABEL[row.familia]).includes(q);
   });
 
   resultCount.textContent = `${filtered.length} resultado${filtered.length === 1 ? '' : 's'}`;
-
   if (filtered.length === 0){
     tbody.innerHTML = "";
     noResults.style.display = "block";
@@ -676,105 +765,268 @@ function renderTable(){
   }
   noResults.style.display = "none";
 
-  tbody.innerHTML = filtered.map(row => {
-    const [num, tabaco, sabor, cat] = row;
-    const dotClass = cat ? "c-" + cat : "c-otros";
-    const label = cat ? CAT_LABEL[cat] : "Sin dato";
-    const saborText = sabor || "Sin equivalencia indicada";
-    return `
-      <tr>
-        <td class="num">${String(num).padStart(2,'0')}</td>
-        <td class="tabaco" data-num="#${num}">${tabaco}</td>
-        <td class="sabor ${sabor ? '' : 'empty'}">${saborText}</td>
-        <td class="cat">
-          <span class="cat-pill"><span class="dot ${dotClass}"></span>${label}</span>
-        </td>
-      </tr>
-    `;
-  }).join("");
+  tbody.innerHTML = filtered.map(row => `
+    <tr>
+      <td class="num">${String(row.id).padStart(2,'0')}</td>
+      <td class="tabaco" data-num="#${row.id}">${esc(row.tabaco)}</td>
+      <td class="marca ${row.marca ? '' : 'empty'}">${esc(row.marca || "—")}</td>
+      <td class="sabor ${row.sabor ? '' : 'empty'}">${esc(row.sabor || "Sin equivalencia indicada")}</td>
+      <td class="cat"><span class="cat-pill"><span class="dot c-${row.familia}"></span>${CAT_LABEL[row.familia]}</span></td>
+      <td class="acc">
+        <button class="row-btn" data-edit="${row.id}" title="Editar" aria-label="Editar ${esc(row.tabaco)}">${ICON_EDIT}</button>
+        <button class="row-btn del" data-del="${row.id}" title="Eliminar" aria-label="Eliminar ${esc(row.tabaco)}">${ICON_DEL}</button>
+      </td>
+    </tr>
+  `).join("");
 }
 
-searchInput.addEventListener("input", (e) => {
-  query = e.target.value;
-  updateClearBtn();
-  renderTable();
+tbody.addEventListener("click", (e) => {
+  const edit = e.target.closest("[data-edit]");
+  const del = e.target.closest("[data-del]");
+  if (edit) openModal(Number(edit.dataset.edit));
+  if (del){
+    const id = Number(del.dataset.del);
+    const row = db.items.find(r => r.id === id);
+    if (!row) return;
+    db.items = db.items.filter(r => r.id !== id);
+    db.dirty = true;
+    persist(); renderTabs(); renderTable();
+    toast(`“${row.tabaco}” eliminado`, false, () => {
+      db.items.push(row);
+      db.items.sort((a,b) => a.id - b.id);
+      db.dirty = true;
+      persist(); renderTabs(); renderTable();
+    });
+  }
 });
 
+searchInput.addEventListener("input", (e) => { query = e.target.value; updateClearBtn(); renderTable(); });
 clearBtn.addEventListener("click", () => {
-  query = "";
-  searchInput.value = "";
-  updateClearBtn();
-  renderTable();
-  searchInput.focus();
+  query = ""; searchInput.value = ""; updateClearBtn(); renderTable(); searchInput.focus();
 });
 
-renderTabs();
-renderTable();
-updateClearBtn();
-
-/* --- Modal: añadir sabor --- */
+/* ---------- Modal: añadir / editar ---------- */
 const addBtn = document.getElementById("addBtn");
 const modalOverlay = document.getElementById("modalOverlay");
+const modalTitle = document.getElementById("modalTitle");
 const cancelAdd = document.getElementById("cancelAdd");
 const submitAdd = document.getElementById("submitAdd");
 const newTabaco = document.getElementById("newTabaco");
 const newSabor = document.getElementById("newSabor");
+const newMarca = document.getElementById("newMarca");
+const marcasList = document.getElementById("marcasList");
 const newCat = document.getElementById("newCat");
 const formError = document.getElementById("formError");
+let editingId = null;
 
-function openModal(){
-  modalOverlay.classList.add("open");
+function openModal(id = null){
+  editingId = id;
+  const row = id != null ? db.items.find(r => r.id === id) : null;
+  modalTitle.textContent = row ? "Editar sabor" : "Añadir sabor";
+  newTabaco.value = row ? row.tabaco : "";
+  newSabor.value = row ? row.sabor : "";
+  newMarca.value = row ? row.marca : "";
+  const marcas = [...new Set(db.items.map(r => r.marca).filter(Boolean))].sort((a,b) => a.localeCompare(b, "es"));
+  marcasList.innerHTML = marcas.map(m => `<option value="${esc(m)}">`).join("");
+  newCat.value = row ? row.familia : (activeTab !== "todos" ? activeTab : "afrutado");
+  formError.textContent = "Rellena el nombre del tabaco y el sabor equivalente.";
   formError.classList.remove("show");
-  newTabaco.value = "";
-  newSabor.value = "";
-  newCat.value = "afrutado";
+  modalOverlay.classList.add("open");
   setTimeout(() => newTabaco.focus(), 50);
 }
+function closeModal(){ modalOverlay.classList.remove("open"); editingId = null; }
 
-function closeModal(){
-  modalOverlay.classList.remove("open");
-}
-
-addBtn.addEventListener("click", openModal);
+addBtn.addEventListener("click", () => openModal());
 cancelAdd.addEventListener("click", closeModal);
-
-modalOverlay.addEventListener("click", (e) => {
-  if (e.target === modalOverlay) closeModal();
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modalOverlay.classList.contains("open")) closeModal();
-});
+modalOverlay.addEventListener("click", (e) => { if (e.target === modalOverlay) closeModal(); });
 
 submitAdd.addEventListener("click", () => {
   const tabaco = newTabaco.value.trim();
   const sabor = newSabor.value.trim();
-  const cat = newCat.value;
+  const marca = newMarca.value.trim();
+  const familia = newCat.value;
+  if (!tabaco || !sabor){ formError.classList.add("show"); return; }
 
-  if (!tabaco || !sabor){
+  const dup = db.items.find(r => normalize(r.tabaco) === normalize(tabaco) && r.id !== editingId);
+  if (dup){
+    formError.textContent = `Ya existe “${dup.tabaco}” (nº ${dup.id}).`;
     formError.classList.add("show");
     return;
   }
-  formError.classList.remove("show");
 
-  const maxNum = allData().reduce((max, row) => Math.max(max, row[0]), 0);
-  customData.push([maxNum + 1, tabaco, sabor, cat]);
-  saveCustomData();
-
+  if (editingId != null){
+    const row = db.items.find(r => r.id === editingId);
+    Object.assign(row, { tabaco, marca, sabor, familia });
+    toast(`“${tabaco}” actualizado`);
+  }else{
+    db.items.push({ id: nextId(), tabaco, marca, sabor, familia });
+    toast(`“${tabaco}” añadido`);
+  }
+  db.dirty = true;
+  persist();
   closeModal();
-  activeTab = cat;
-  query = "";
-  searchInput.value = "";
-  updateClearBtn();
-  renderTabs();
-  renderTable();
+  activeTab = familia; query = ""; searchInput.value = "";
+  updateClearBtn(); renderTabs(); renderTable();
 });
 
-[newTabaco, newSabor].forEach(input => {
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") submitAdd.click();
-  });
+[newTabaco, newMarca, newSabor].forEach(input => {
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") submitAdd.click(); });
 });
+
+/* ---------- Barra de base de datos ---------- */
+const dbBar = document.getElementById("dbBar");
+const dbStatus = document.getElementById("dbStatus");
+const publishBtn = document.getElementById("publishBtn");
+const discardBtn = document.getElementById("discardBtn");
+
+function updateDbBar(){
+  dbBar.classList.toggle("dirty", db.dirty);
+  dbStatus.textContent = db.dirty
+    ? `${db.items.length} tabacos · cambios sin publicar`
+    : `${db.items.length} tabacos · sincronizado`;
+  publishBtn.hidden = !db.dirty;
+  discardBtn.hidden = !db.dirty;
+}
+
+discardBtn.addEventListener("click", () => {
+  if (!confirm("¿Descartar los cambios locales y volver a la versión publicada?")) return;
+  db = { items: remoteItems.map(x => ({...x})), dirty: false };
+  persist(); renderTabs(); renderTable();
+  toast("Cambios descartados");
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(db.items, null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tabacos.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+const importFile = document.getElementById("importFile");
+document.getElementById("importBtn").addEventListener("click", () => importFile.click());
+importFile.addEventListener("change", async () => {
+  const f = importFile.files[0];
+  importFile.value = "";
+  if (!f) return;
+  try{
+    const items = clean(JSON.parse(await f.text()));
+    if (!items.length) throw new Error("vacío");
+    db = { items, dirty: true };
+    persist(); renderTabs(); renderTable();
+    toast(`${items.length} tabacos importados`);
+  }catch(e){
+    toast("El archivo no es un JSON de tabacos válido", true);
+  }
+});
+
+/* ---------- Publicar en GitHub ---------- */
+const settingsOverlay = document.getElementById("settingsOverlay");
+const ghRepo = document.getElementById("ghRepo");
+const ghBranch = document.getElementById("ghBranch");
+const ghToken = document.getElementById("ghToken");
+let publishAfterSettings = false;
+
+function ghConfig(){
+  const c = load(GH_KEY) || {};
+  return { repo: c.repo || DEFAULT_REPO, branch: c.branch || "main", token: c.token || "" };
+}
+function openSettings(){
+  const c = ghConfig();
+  ghRepo.value = c.repo; ghBranch.value = c.branch; ghToken.value = c.token;
+  settingsOverlay.classList.add("open");
+}
+function closeSettings(){ settingsOverlay.classList.remove("open"); publishAfterSettings = false; }
+
+document.getElementById("settingsBtn").addEventListener("click", openSettings);
+document.getElementById("cancelSettings").addEventListener("click", closeSettings);
+settingsOverlay.addEventListener("click", (e) => { if (e.target === settingsOverlay) closeSettings(); });
+document.getElementById("saveSettings").addEventListener("click", () => {
+  store(GH_KEY, {
+    repo: ghRepo.value.trim() || DEFAULT_REPO,
+    branch: ghBranch.value.trim() || "main",
+    token: ghToken.value.trim()
+  });
+  const go = publishAfterSettings;
+  closeSettings();
+  toast("Conexión guardada");
+  if (go) publish();
+});
+document.getElementById("forgetToken").addEventListener("click", () => {
+  const c = ghConfig(); c.token = ""; store(GH_KEY, c); ghToken.value = "";
+  toast("Token eliminado de este navegador");
+});
+
+function toBase64(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+
+async function publish(){
+  const c = ghConfig();
+  if (!c.token){ publishAfterSettings = true; openSettings(); settingsOverlay.querySelector("#ghToken").focus(); return; }
+
+  publishBtn.disabled = true;
+  publishBtn.textContent = "Publicando…";
+  const api = `https://api.github.com/repos/${c.repo}/contents/${DB_FILE}`;
+  const headers = { "Authorization": `Bearer ${c.token}`, "Accept": "application/vnd.github+json" };
+  try{
+    let sha;
+    const cur = await fetch(`${api}?ref=${encodeURIComponent(c.branch)}`, { headers, cache: "no-store" });
+    if (cur.ok) sha = (await cur.json()).sha;
+    else if (cur.status !== 404) throw new Error(cur.status === 401 ? "Token no válido o caducado" : `GitHub respondió ${cur.status}`);
+
+    const items = db.items.slice().sort((a,b) => a.id - b.id);
+    const res = await fetch(api, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({
+        message: `Actualizar tabacos (${items.length})`,
+        content: toBase64(JSON.stringify(items, null, 2) + "\n"),
+        branch: c.branch,
+        ...(sha ? { sha } : {})
+      })
+    });
+    if (!res.ok){
+      const msg = (await res.json().catch(() => ({}))).message || res.status;
+      throw new Error(res.status === 403 || res.status === 404 ? "El token no tiene permiso de escritura en este repositorio" : msg);
+    }
+    remoteItems = items.map(x => ({...x}));
+    db.dirty = false;
+    persist();
+    toast("Publicado. GitHub Pages tarda ~1 minuto en mostrarlo a todos.");
+  }catch(e){
+    toast("No se pudo publicar: " + e.message, true);
+  }finally{
+    publishBtn.disabled = false;
+    publishBtn.textContent = "Publicar en GitHub";
+  }
+}
+publishBtn.addEventListener("click", publish);
+
+/* ---------- Avisos ---------- */
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function toast(msg, isErr = false, undo = null){
+  clearTimeout(toastTimer);
+  toastEl.className = "toast show" + (isErr ? " err" : "");
+  toastEl.style.pointerEvents = undo ? "auto" : "none";
+  toastEl.innerHTML = esc(msg) + (undo ? ' &nbsp;<button class="db-btn" id="undoBtn" type="button">Deshacer</button>' : "");
+  if (undo) document.getElementById("undoBtn").onclick = () => { undo(); toastEl.classList.remove("show"); };
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), undo ? 6000 : 3500);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (modalOverlay.classList.contains("open")) closeModal();
+  if (settingsOverlay.classList.contains("open")) closeSettings();
+});
+
+updateClearBtn();
+initDB();
 </script>
 
 </body>

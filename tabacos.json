@@ -1,0 +1,436 @@
+[
+  {
+    "id": 1,
+    "tabaco": "Uff",
+    "marca": "",
+    "sabor": "Sandía",
+    "familia": "afrutado"
+  },
+  {
+    "id": 2,
+    "tabaco": "Blue Yellow",
+    "marca": "",
+    "sabor": "Arándanos frío",
+    "familia": "afrutado"
+  },
+  {
+    "id": 3,
+    "tabaco": "Big Boy",
+    "marca": "",
+    "sabor": "Sandía menta",
+    "familia": "afrutado"
+  },
+  {
+    "id": 4,
+    "tabaco": "Huracán",
+    "marca": "",
+    "sabor": "Frambuesa (con jazmín)",
+    "familia": "afrutado"
+  },
+  {
+    "id": 5,
+    "tabaco": "Tokio",
+    "marca": "",
+    "sabor": "Lichi",
+    "familia": "afrutado"
+  },
+  {
+    "id": 6,
+    "tabaco": "Filomena",
+    "marca": "",
+    "sabor": "Frutos rojos con hielo",
+    "familia": "afrutado"
+  },
+  {
+    "id": 7,
+    "tabaco": "Big Blue",
+    "marca": "",
+    "sabor": "Arándano (blueberry)",
+    "familia": "afrutado"
+  },
+  {
+    "id": 8,
+    "tabaco": "Love 66",
+    "marca": "",
+    "sabor": "Fresa con nata",
+    "familia": "afrutado"
+  },
+  {
+    "id": 9,
+    "tabaco": "Carnival",
+    "marca": "",
+    "sabor": "Cóctel de frutas dulces",
+    "familia": "afrutado"
+  },
+  {
+    "id": 10,
+    "tabaco": "Euphoria",
+    "marca": "",
+    "sabor": "Melón",
+    "familia": "afrutado"
+  },
+  {
+    "id": 11,
+    "tabaco": "Mi Amor",
+    "marca": "",
+    "sabor": "Piña, mango, menta",
+    "familia": "afrutado"
+  },
+  {
+    "id": 12,
+    "tabaco": "Hawaii",
+    "marca": "",
+    "sabor": "Piña, coco y frutas tropicales",
+    "familia": "afrutado"
+  },
+  {
+    "id": 13,
+    "tabaco": "Is Cactus",
+    "marca": "",
+    "sabor": "Higo chumbo (cactus)",
+    "familia": "afrutado"
+  },
+  {
+    "id": 14,
+    "tabaco": "Golden Eye",
+    "marca": "",
+    "sabor": "Melocotón y albaricoque",
+    "familia": "afrutado"
+  },
+  {
+    "id": 15,
+    "tabaco": "Pananino",
+    "marca": "",
+    "sabor": "Plátano con nata",
+    "familia": "afrutado"
+  },
+  {
+    "id": 16,
+    "tabaco": "Jerry Bear",
+    "marca": "",
+    "sabor": "Gominolas (ositos)",
+    "familia": "reposteria"
+  },
+  {
+    "id": 17,
+    "tabaco": "Banana Band",
+    "marca": "",
+    "sabor": "Plátano",
+    "familia": "afrutado"
+  },
+  {
+    "id": 18,
+    "tabaco": "Beach with a Peach",
+    "marca": "",
+    "sabor": "Melocotón (durazno)",
+    "familia": "afrutado"
+  },
+  {
+    "id": 19,
+    "tabaco": "Habibo",
+    "marca": "",
+    "sabor": "Gominolas (mix dulce)",
+    "familia": "reposteria"
+  },
+  {
+    "id": 20,
+    "tabaco": "Calippo Red Fresa",
+    "marca": "",
+    "sabor": "Fresa helada",
+    "familia": "afrutado"
+  },
+  {
+    "id": 21,
+    "tabaco": "Chaobella",
+    "marca": "",
+    "sabor": "Fresa ácida",
+    "familia": "afrutado"
+  },
+  {
+    "id": 22,
+    "tabaco": "Black Nana",
+    "marca": "",
+    "sabor": "Uva",
+    "familia": "afrutado"
+  },
+  {
+    "id": 23,
+    "tabaco": "Sexysheba",
+    "marca": "",
+    "sabor": "Maracuyá",
+    "familia": "afrutado"
+  },
+  {
+    "id": 24,
+    "tabaco": "Smurf Daddy",
+    "marca": "",
+    "sabor": "Chicle de frambuesa",
+    "familia": "reposteria"
+  },
+  {
+    "id": 25,
+    "tabaco": "Miss Jossy",
+    "marca": "",
+    "sabor": "Frutos rojos dulces",
+    "familia": "afrutado"
+  },
+  {
+    "id": 26,
+    "tabaco": "Eskimopa",
+    "marca": "",
+    "sabor": "Piña",
+    "familia": "afrutado"
+  },
+  {
+    "id": 27,
+    "tabaco": "Tropido",
+    "marca": "",
+    "sabor": "Mango",
+    "familia": "afrutado"
+  },
+  {
+    "id": 28,
+    "tabaco": "Cafayayo",
+    "marca": "",
+    "sabor": "Coco, almendras y base cremosa",
+    "familia": "reposteria"
+  },
+  {
+    "id": 29,
+    "tabaco": "Eternal",
+    "marca": "",
+    "sabor": "Puro de vainilla",
+    "familia": "reposteria"
+  },
+  {
+    "id": 30,
+    "tabaco": "Temptation",
+    "marca": "",
+    "sabor": "Fresas, choco blanco",
+    "familia": "reposteria"
+  },
+  {
+    "id": 31,
+    "tabaco": "Winter Edition",
+    "marca": "",
+    "sabor": "Galleta mantequilla",
+    "familia": "reposteria"
+  },
+  {
+    "id": 32,
+    "tabaco": "Capitán Pinto",
+    "marca": "",
+    "sabor": "Galleta",
+    "familia": "reposteria"
+  },
+  {
+    "id": 33,
+    "tabaco": "Galactic",
+    "marca": "",
+    "sabor": "Leche condensada",
+    "familia": "reposteria"
+  },
+  {
+    "id": 34,
+    "tabaco": "White Cake",
+    "marca": "",
+    "sabor": "Tarta de queso",
+    "familia": "reposteria"
+  },
+  {
+    "id": 35,
+    "tabaco": "Moon Dream",
+    "marca": "",
+    "sabor": "Canela",
+    "familia": "especiado"
+  },
+  {
+    "id": 36,
+    "tabaco": "Mentido",
+    "marca": "",
+    "sabor": "Batido de menta",
+    "familia": "reposteria"
+  },
+  {
+    "id": 37,
+    "tabaco": "Wake Up",
+    "marca": "",
+    "sabor": "Gofre",
+    "familia": "reposteria"
+  },
+  {
+    "id": 38,
+    "tabaco": "Lotus",
+    "marca": "",
+    "sabor": "Galleta Lotus (caramelo)",
+    "familia": "reposteria"
+  },
+  {
+    "id": 39,
+    "tabaco": "Kekoko",
+    "marca": "",
+    "sabor": "Coco",
+    "familia": "reposteria"
+  },
+  {
+    "id": 40,
+    "tabaco": "Optimus Leim",
+    "marca": "",
+    "sabor": "Lima y limón con frescor",
+    "familia": "citricos"
+  },
+  {
+    "id": 41,
+    "tabaco": "Green Lean",
+    "marca": "",
+    "sabor": "Lima",
+    "familia": "citricos"
+  },
+  {
+    "id": 42,
+    "tabaco": "Ringle Rangle",
+    "marca": "",
+    "sabor": "Amargo",
+    "familia": "especiado"
+  },
+  {
+    "id": 43,
+    "tabaco": "Lemenciaga",
+    "marca": "",
+    "sabor": "Limón",
+    "familia": "citricos"
+  },
+  {
+    "id": 44,
+    "tabaco": "Alien Twist",
+    "marca": "",
+    "sabor": "Limón",
+    "familia": "citricos"
+  },
+  {
+    "id": 45,
+    "tabaco": "Lambada",
+    "marca": "",
+    "sabor": "Gofre caramelo",
+    "familia": "reposteria"
+  },
+  {
+    "id": 46,
+    "tabaco": "Tinky Winky",
+    "marca": "",
+    "sabor": "Pomelo, lima, maracuyá, menta",
+    "familia": "citricos"
+  },
+  {
+    "id": 47,
+    "tabaco": "Big Coral",
+    "marca": "",
+    "sabor": "Pomelo",
+    "familia": "citricos"
+  },
+  {
+    "id": 48,
+    "tabaco": "Casper",
+    "marca": "",
+    "sabor": "Limón menta",
+    "familia": "citricos"
+  },
+  {
+    "id": 49,
+    "tabaco": "Wild Punch",
+    "marca": "",
+    "sabor": "Kiwi",
+    "familia": "afrutado"
+  },
+  {
+    "id": 50,
+    "tabaco": "Red Code",
+    "marca": "",
+    "sabor": "Chocolate",
+    "familia": "reposteria"
+  },
+  {
+    "id": 51,
+    "tabaco": "Bacon",
+    "marca": "",
+    "sabor": "Bacón",
+    "familia": "otros"
+  },
+  {
+    "id": 52,
+    "tabaco": "MM",
+    "marca": "",
+    "sabor": "Floral",
+    "familia": "otros"
+  },
+  {
+    "id": 53,
+    "tabaco": "Pan Ras",
+    "marca": "",
+    "sabor": "Especiados",
+    "familia": "especiado"
+  },
+  {
+    "id": 54,
+    "tabaco": "Island",
+    "marca": "",
+    "sabor": "Especiados",
+    "familia": "especiado"
+  },
+  {
+    "id": 55,
+    "tabaco": "Shaka Shaka",
+    "marca": "",
+    "sabor": "Especiados",
+    "familia": "especiado"
+  },
+  {
+    "id": 56,
+    "tabaco": "Tornado",
+    "marca": "",
+    "sabor": "Especiados",
+    "familia": "especiado"
+  },
+  {
+    "id": 57,
+    "tabaco": "Masala",
+    "marca": "",
+    "sabor": "Especiados",
+    "familia": "especiado"
+  },
+  {
+    "id": 58,
+    "tabaco": "Emonké",
+    "marca": "",
+    "sabor": "Especiados",
+    "familia": "especiado"
+  },
+  {
+    "id": 59,
+    "tabaco": "Lano Fire",
+    "marca": "",
+    "sabor": "Especiados",
+    "familia": "especiado"
+  },
+  {
+    "id": 60,
+    "tabaco": "Nana",
+    "marca": "",
+    "sabor": "Especiados",
+    "familia": "especiado"
+  },
+  {
+    "id": 61,
+    "tabaco": "Indivisible",
+    "marca": "",
+    "sabor": "Especiados",
+    "familia": "especiado"
+  },
+  {
+    "id": 62,
+    "tabaco": "Bre",
+    "marca": "",
+    "sabor": "Especiados",
+    "familia": "especiado"
+  }
+]
