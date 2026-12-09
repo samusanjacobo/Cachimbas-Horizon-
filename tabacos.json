@@ -2,7 +2,7 @@
   {
     "id": 1,
     "tabaco": "Uff",
-    "marca": "",
+    "marca": "Dozaj",
     "sabor": "Sandía",
     "familia": "afrutado"
   },
@@ -16,21 +16,21 @@
   {
     "id": 3,
     "tabaco": "Big Boy",
-    "marca": "",
+    "marca": "Al-Waha",
     "sabor": "Sandía menta",
     "familia": "afrutado"
   },
   {
     "id": 4,
     "tabaco": "Huracán",
-    "marca": "",
+    "marca": "Dozaj",
     "sabor": "Frambuesa (con jazmín)",
     "familia": "afrutado"
   },
   {
     "id": 5,
     "tabaco": "Tokio",
-    "marca": "",
+    "marca": "Dozaj",
     "sabor": "Lichi",
     "familia": "afrutado"
   },
@@ -51,56 +51,56 @@
   {
     "id": 8,
     "tabaco": "Love 66",
-    "marca": "",
+    "marca": "Adalya",
     "sabor": "Fresa con nata",
     "familia": "afrutado"
   },
   {
     "id": 9,
     "tabaco": "Carnival",
-    "marca": "",
+    "marca": "Dozaj",
     "sabor": "Cóctel de frutas dulces",
     "familia": "afrutado"
   },
   {
     "id": 10,
     "tabaco": "Euphoria",
-    "marca": "",
+    "marca": "Dozaj",
     "sabor": "Melón",
     "familia": "afrutado"
   },
   {
     "id": 11,
     "tabaco": "Mi Amor",
-    "marca": "",
+    "marca": "Adalya",
     "sabor": "Piña, mango, menta",
     "familia": "afrutado"
   },
   {
     "id": 12,
     "tabaco": "Hawaii",
-    "marca": "",
+    "marca": "Adalya",
     "sabor": "Piña, coco y frutas tropicales",
     "familia": "afrutado"
   },
   {
     "id": 13,
-    "tabaco": "Is Cactus",
-    "marca": "",
+    "tabaco": "Iz Kaktuz",
+    "marca": "Holster",
     "sabor": "Higo chumbo (cactus)",
     "familia": "afrutado"
   },
   {
     "id": 14,
     "tabaco": "Golden Eye",
-    "marca": "",
+    "marca": "Taboo",
     "sabor": "Melocotón y albaricoque",
     "familia": "afrutado"
   },
   {
     "id": 15,
     "tabaco": "Pananino",
-    "marca": "",
+    "marca": "Revoshi",
     "sabor": "Plátano con nata",
     "familia": "afrutado"
   },
@@ -113,15 +113,15 @@
   },
   {
     "id": 17,
-    "tabaco": "Banana Band",
-    "marca": "",
+    "tabaco": "Panana Van (amnesia)",
+    "marca": "Dozaj",
     "sabor": "Plátano",
     "familia": "afrutado"
   },
   {
     "id": 18,
     "tabaco": "Beach with a Peach",
-    "marca": "",
+    "marca": "Streetsmoke",
     "sabor": "Melocotón (durazno)",
     "familia": "afrutado"
   },
@@ -134,15 +134,15 @@
   },
   {
     "id": 20,
-    "tabaco": "Calippo Red Fresa",
-    "marca": "",
+    "tabaco": "Clippo Rizz Fresa (BumBum)",
+    "marca": "Dozaj",
     "sabor": "Fresa helada",
     "familia": "afrutado"
   },
   {
     "id": 21,
     "tabaco": "Chaobella",
-    "marca": "",
+    "marca": "Revoshi",
     "sabor": "Fresa ácida",
     "familia": "afrutado"
   },
@@ -156,7 +156,7 @@
   {
     "id": 23,
     "tabaco": "Sexysheba",
-    "marca": "",
+    "marca": "Sisha Kartel",
     "sabor": "Maracuyá",
     "familia": "afrutado"
   },
@@ -170,21 +170,21 @@
   {
     "id": 25,
     "tabaco": "Miss Jossy",
-    "marca": "",
+    "marca": "Holster",
     "sabor": "Frutos rojos dulces",
     "familia": "afrutado"
   },
   {
     "id": 26,
-    "tabaco": "Eskimopa",
-    "marca": "",
+    "tabaco": "Eskimopa’pp",
+    "marca": "Revoshi",
     "sabor": "Piña",
     "familia": "afrutado"
   },
   {
     "id": 27,
     "tabaco": "Tropido",
-    "marca": "",
+    "marca": "Anda",
     "sabor": "Mango",
     "familia": "afrutado"
   },
@@ -338,7 +338,7 @@
   {
     "id": 49,
     "tabaco": "Wild Punch",
-    "marca": "",
+    "marca": "Holster",
     "sabor": "Kiwi",
     "familia": "afrutado"
   },
@@ -450,21 +450,21 @@
   {
     "id": 65,
     "tabaco": "rope a dope negro",
-    "marca": "",
+    "marca": "Revoshi",
     "sabor": "melocotón y especias",
     "familia": "afrutado"
   },
   {
     "id": 66,
     "tabaco": "float like a butterfly negro",
-    "marca": "",
+    "marca": "Revoshi",
     "sabor": "frutos rojos",
     "familia": "afrutado"
   },
   {
     "id": 67,
     "tabaco": "Darmitta negro",
-    "marca": "",
+    "marca": "Revoshi",
     "sabor": "frambuesa",
     "familia": "afrutado"
   },
@@ -478,14 +478,14 @@
   {
     "id": 69,
     "tabaco": "Marbella",
-    "marca": "",
+    "marca": "Revoshi",
     "sabor": "Melón, sandía , frambuesa y melocotón",
     "familia": "afrutado"
   },
   {
     "id": 70,
     "tabaco": "Raggata",
-    "marca": "",
+    "marca": "Revoshi",
     "sabor": "Mermelada de melocotón",
     "familia": "afrutado"
   },
@@ -506,28 +506,28 @@
   {
     "id": 73,
     "tabaco": "cane mint negro",
-    "marca": "",
+    "marca": "Tangiers",
     "sabor": "menta",
     "familia": "afrutado"
   },
   {
     "id": 74,
     "tabaco": "ll tangiers negro",
-    "marca": "",
+    "marca": "Tangiers",
     "sabor": "lima",
     "familia": "afrutado"
   },
   {
     "id": 75,
     "tabaco": "blast negro",
-    "marca": "",
+    "marca": "Dozaj",
     "sabor": "piña",
     "familia": "afrutado"
   },
   {
     "id": 76,
     "tabaco": "pinkman negro",
-    "marca": "",
+    "marca": "Musth",
     "sabor": "pomelo naranja frutos rojos",
     "familia": "afrutado"
   },
@@ -541,7 +541,7 @@
   {
     "id": 78,
     "tabaco": "Bapai Dinner negro",
-    "marca": "",
+    "marca": "Must Have",
     "sabor": "papaya",
     "familia": "afrutado"
   },
