@@ -432,5 +432,124 @@
     "marca": "",
     "sabor": "Especiados",
     "familia": "especiado"
+  },
+  {
+    "id": 63,
+    "tabaco": "kak de la trshkv",
+    "marca": "",
+    "sabor": "te negro con bergamota",
+    "familia": "especiado"
+  },
+  {
+    "id": 64,
+    "tabaco": "Vaina",
+    "marca": "",
+    "sabor": "Vainilla",
+    "familia": "reposteria"
+  },
+  {
+    "id": 65,
+    "tabaco": "rope a dope negro",
+    "marca": "",
+    "sabor": "melocotón y especias",
+    "familia": "afrutado"
+  },
+  {
+    "id": 66,
+    "tabaco": "float like a butterfly negro",
+    "marca": "",
+    "sabor": "frutos rojos",
+    "familia": "afrutado"
+  },
+  {
+    "id": 67,
+    "tabaco": "Darmitta negro",
+    "marca": "",
+    "sabor": "frambuesa",
+    "familia": "afrutado"
+  },
+  {
+    "id": 68,
+    "tabaco": "Carmitta",
+    "marca": "",
+    "sabor": "Frambuesa",
+    "familia": "afrutado"
+  },
+  {
+    "id": 69,
+    "tabaco": "Marbella",
+    "marca": "",
+    "sabor": "Melón, sandía , frambuesa y melocotón",
+    "familia": "afrutado"
+  },
+  {
+    "id": 70,
+    "tabaco": "Raggata",
+    "marca": "",
+    "sabor": "Mermelada de melocotón",
+    "familia": "afrutado"
+  },
+  {
+    "id": 71,
+    "tabaco": "Rakka negro",
+    "marca": "",
+    "sabor": "arroz con leche",
+    "familia": "reposteria"
+  },
+  {
+    "id": 72,
+    "tabaco": "space x",
+    "marca": "",
+    "sabor": "pera",
+    "familia": "afrutado"
+  },
+  {
+    "id": 73,
+    "tabaco": "cane mint negro",
+    "marca": "",
+    "sabor": "menta",
+    "familia": "afrutado"
+  },
+  {
+    "id": 74,
+    "tabaco": "ll tangiers negro",
+    "marca": "",
+    "sabor": "lima",
+    "familia": "afrutado"
+  },
+  {
+    "id": 75,
+    "tabaco": "blast negro",
+    "marca": "",
+    "sabor": "piña",
+    "familia": "afrutado"
+  },
+  {
+    "id": 76,
+    "tabaco": "pinkman negro",
+    "marca": "",
+    "sabor": "pomelo naranja frutos rojos",
+    "familia": "afrutado"
+  },
+  {
+    "id": 77,
+    "tabaco": "summer basket",
+    "marca": "",
+    "sabor": "sandía frambuesa y naranja",
+    "familia": "afrutado"
+  },
+  {
+    "id": 78,
+    "tabaco": "Bapai Dinner negro",
+    "marca": "",
+    "sabor": "papaya",
+    "familia": "afrutado"
+  },
+  {
+    "id": 79,
+    "tabaco": "Dark nana negro",
+    "marca": "",
+    "sabor": "hierbabuena frio",
+    "familia": "otros"
   }
 ]
