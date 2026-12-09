@@ -106,8 +106,8 @@
   },
   {
     "id": 16,
-    "tabaco": "Jerry Bear",
-    "marca": "",
+    "tabaco": "Jelly Bear",
+    "marca": "Dozaj",
     "sabor": "Gominolas (ositos)",
     "familia": "reposteria"
   },
@@ -128,7 +128,7 @@
   {
     "id": 19,
     "tabaco": "Habibo",
-    "marca": "",
+    "marca": "Streetsmoke",
     "sabor": "Gominolas (mix dulce)",
     "familia": "reposteria"
   },
@@ -149,7 +149,7 @@
   {
     "id": 22,
     "tabaco": "Black Nana",
-    "marca": "",
+    "marca": "Dozaj",
     "sabor": "Uva",
     "familia": "afrutado"
   },
@@ -165,7 +165,7 @@
     "tabaco": "Smurf Daddy",
     "marca": "",
     "sabor": "Chicle de frambuesa",
-    "familia": "reposteria"
+    "familia": "afrutado"
   },
   {
     "id": 25,
@@ -190,36 +190,36 @@
   },
   {
     "id": 28,
-    "tabaco": "Cafayayo",
-    "marca": "",
+    "tabaco": "Kaffayayo",
+    "marca": "Hookain",
     "sabor": "Coco, almendras y base cremosa",
     "familia": "reposteria"
   },
   {
     "id": 29,
     "tabaco": "Eternal",
-    "marca": "",
+    "marca": "Dozaj",
     "sabor": "Puro de vainilla",
     "familia": "reposteria"
   },
   {
     "id": 30,
     "tabaco": "Temptation",
-    "marca": "",
+    "marca": "Anda",
     "sabor": "Fresas, choco blanco",
     "familia": "reposteria"
   },
   {
     "id": 31,
     "tabaco": "Winter Edition",
-    "marca": "",
+    "marca": "Holster",
     "sabor": "Galleta mantequilla",
     "familia": "reposteria"
   },
   {
     "id": 32,
     "tabaco": "Capitán Pinto",
-    "marca": "",
+    "marca": "Revoshi",
     "sabor": "Galleta",
     "familia": "reposteria"
   },
@@ -233,7 +233,7 @@
   {
     "id": 34,
     "tabaco": "White Cake",
-    "marca": "",
+    "marca": "Hookain",
     "sabor": "Tarta de queso",
     "familia": "reposteria"
   },
@@ -242,12 +242,12 @@
     "tabaco": "Moon Dream",
     "marca": "",
     "sabor": "Canela",
-    "familia": "especiado"
+    "familia": "reposteria"
   },
   {
     "id": 36,
     "tabaco": "Mentido",
-    "marca": "",
+    "marca": "Anda",
     "sabor": "Batido de menta",
     "familia": "reposteria"
   },
@@ -260,8 +260,8 @@
   },
   {
     "id": 38,
-    "tabaco": "Lotus",
-    "marca": "",
+    "tabaco": "Blowtus",
+    "marca": "Hookain",
     "sabor": "Galleta Lotus (caramelo)",
     "familia": "reposteria"
   },
@@ -275,14 +275,14 @@
   {
     "id": 40,
     "tabaco": "Optimus Leim",
-    "marca": "",
+    "marca": "Anda",
     "sabor": "Lima y limón con frescor",
     "familia": "citricos"
   },
   {
     "id": 41,
     "tabaco": "Green Lean",
-    "marca": "",
+    "marca": "Hookain",
     "sabor": "Lima",
     "familia": "citricos"
   },
@@ -291,19 +291,19 @@
     "tabaco": "Ringle Rangle",
     "marca": "",
     "sabor": "Amargo",
-    "familia": "especiado"
+    "familia": "citricos"
   },
   {
     "id": 43,
     "tabaco": "Lemenciaga",
-    "marca": "",
+    "marca": "Hookain",
     "sabor": "Limón",
     "familia": "citricos"
   },
   {
     "id": 44,
     "tabaco": "Alien Twist",
-    "marca": "",
+    "marca": "Taboo",
     "sabor": "Limón",
     "familia": "citricos"
   },
@@ -324,14 +324,14 @@
   {
     "id": 47,
     "tabaco": "Big Coral",
-    "marca": "",
+    "marca": "Al-Fahker",
     "sabor": "Pomelo",
     "familia": "citricos"
   },
   {
     "id": 48,
     "tabaco": "Casper",
-    "marca": "",
+    "marca": "Hookain",
     "sabor": "Limón menta",
     "familia": "citricos"
   },
@@ -365,7 +365,7 @@
   },
   {
     "id": 53,
-    "tabaco": "Pan Ras",
+    "tabaco": "Pan Raas",
     "marca": "",
     "sabor": "Especiados",
     "familia": "especiado"
@@ -407,23 +407,23 @@
   },
   {
     "id": 59,
-    "tabaco": "Lano Fire",
+    "tabaco": "Land of Fire",
     "marca": "",
-    "sabor": "Especiados",
+    "sabor": "Café y Whiskey",
     "familia": "especiado"
   },
   {
     "id": 60,
     "tabaco": "Nana",
-    "marca": "",
-    "sabor": "Especiados",
-    "familia": "especiado"
+    "marca": "Revoshi",
+    "sabor": "Menta",
+    "familia": "otros"
   },
   {
     "id": 61,
-    "tabaco": "Indivisible",
-    "marca": "",
-    "sabor": "Especiados",
+    "tabaco": "Invisible",
+    "marca": "Dozaj",
+    "sabor": "menta",
     "familia": "especiado"
   },
   {
@@ -436,14 +436,14 @@
   {
     "id": 63,
     "tabaco": "kak de la trshkv",
-    "marca": "",
+    "marca": "Revoshi",
     "sabor": "te negro con bergamota",
     "familia": "especiado"
   },
   {
     "id": 64,
     "tabaco": "Vaina",
-    "marca": "",
+    "marca": "Revoshi",
     "sabor": "Vainilla",
     "familia": "reposteria"
   },
@@ -471,7 +471,7 @@
   {
     "id": 68,
     "tabaco": "Carmitta",
-    "marca": "",
+    "marca": "Revoshi",
     "sabor": "Frambuesa",
     "familia": "afrutado"
   },
@@ -491,8 +491,8 @@
   },
   {
     "id": 71,
-    "tabaco": "Rakka negro",
-    "marca": "",
+    "tabaco": "Rakka",
+    "marca": "Rakka",
     "sabor": "arroz con leche",
     "familia": "reposteria"
   },
@@ -548,8 +548,8 @@
   {
     "id": 79,
     "tabaco": "Dark nana negro",
-    "marca": "",
-    "sabor": "hierbabuena frio",
+    "marca": "Blessed",
+    "sabor": "Uva negra",
     "familia": "otros"
   }
 ]
