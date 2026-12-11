@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedido de tabacos — Cachimba Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1a1512; --card:#261f1a; --line:#3a2f27;
+    --smoke:#d9cfc2; --smoke-dim:#978a7c;
+    --ember:#ff7a3c; --ember-dim:#b6552a; --amber:#e8b34d;
+    --berry:#e25c7a; --lime:#b7d34a; --grey:#8a8077;
+    --wa:#25d366; --radius:10px;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; background:var(--bg); color:var(--smoke); font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  body{ padding-bottom:110px; }
+  .wrap{ max-width:820px; margin:0 auto; padding:28px 16px 0; }
+  .eyebrow{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ember); display:flex; justify-content:space-between; gap:10px; }
+  .eyebrow a{ color:var(--smoke-dim); text-decoration:none; }
+  .eyebrow a:hover{ color:var(--smoke); }
+  h1{ font-family:'Bebas Neue','Inter',sans-serif; font-weight:400; font-size:clamp(38px,8vw,64px); line-height:.95; margin:10px 0 8px; color:#fff; letter-spacing:.01em; }
+  h1 span{ color:var(--ember); }
+  .subtitle{ color:var(--smoke-dim); font-size:14.5px; line-height:1.5; margin:0 0 20px; }
+
+  .controls{ position:sticky; top:0; z-index:5; background:linear-gradient(var(--bg) 85%, transparent); padding:10px 0 14px; }
+  .search{ width:100%; padding:13px 14px; border-radius:var(--radius); border:1px solid var(--line); background:var(--card); color:#fff; font-size:16px; font-family:'Inter',sans-serif; outline:none; }
+  .search:focus{ border-color:var(--ember-dim); }
+  .tabs{ display:flex; gap:6px; overflow-x:auto; margin-top:10px; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar{ display:none; }
+  .tab{ flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--smoke-dim); font:600 13px 'Inter',sans-serif; cursor:pointer; }
+  .tab.active{ background:var(--card); color:#fff; border-color:var(--ember-dim); }
+  .tab .n{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--smoke-dim); }
+
+  .dot{ width:8px; height:8px; border-radius:50%; display:inline-block; flex:0 0 auto; }
+  .c-afrutado{ background:var(--berry); } .c-reposteria{ background:var(--amber); }
+  .c-citricos{ background:var(--lime); } .c-especiado{ background:var(--ember); } .c-otros{ background:var(--grey); }
+
+  .group-title{ display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--smoke-dim); margin:18px 2px 8px; }
+  .list{ display:flex; flex-direction:column; gap:6px; }
+  .item{ display:flex; align-items:center; gap:12px; padding:11px 12px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); transition:border-color .15s, background .15s; }
+  .item.on{ border-color:var(--ember-dim); background:#2e231c; }
+  .info{ flex:1; min-width:0; }
+  .name{ font-weight:600; color:#fff; font-size:15px; }
+  .marca{ color:var(--amber); font-size:12.5px; font-weight:500; margin-left:6px; }
+  .sabor{ color:var(--smoke-dim); font-size:13px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  .grams{ position:relative; flex:0 0 auto; }
+  .grams select{
+    appearance:none; -webkit-appearance:none; cursor:pointer;
+    width:92px; padding:10px 28px 10px 12px; border-radius:8px;
+    border:1px solid var(--line); background:var(--bg); color:var(--smoke-dim);
+    font:500 14px 'JetBrains Mono',monospace; outline:none;
+  }
+  .grams::after{ content:"▾"; position:absolute; right:11px; top:50%; transform:translateY(-50%); color:var(--smoke-dim); pointer-events:none; font-size:12px; }
+  .item.on .grams select{ background:var(--ember); border-color:var(--ember); color:#1a1512; font-weight:700; }
+  .item.on .grams::after{ color:#1a1512; }
+
+  .empty{ text-align:center; color:var(--smoke-dim); padding:40px 10px; font-size:14px; }
+
+  .bar{ position:fixed; left:0; right:0; bottom:0; z-index:10; background:rgba(26,21,18,.96); backdrop-filter:blur(8px); border-top:1px solid var(--line); padding:12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .bar-in{ max-width:820px; margin:0 auto; display:flex; align-items:center; gap:10px; }
+  .summary{ flex:1; min-width:0; }
+  .summary b{ color:#fff; font-size:15px; }
+  .summary small{ display:block; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--smoke-dim); margin-top:2px; }
+  .btn{ border:0; border-radius:var(--radius); padding:13px 18px; font:700 14.5px 'Inter',sans-serif; cursor:pointer; }
+  .btn-ok{ background:var(--ember); color:#1a1512; min-width:110px; }
+  .btn-ok:disabled{ background:var(--line); color:var(--smoke-dim); cursor:not-allowed; }
+  .btn-ghost{ background:transparent; color:var(--smoke-dim); border:1px solid var(--line); padding:12px 14px; }
+  .btn-wa{ background:var(--wa); color:#0b2914; }
+  .btn-sec{ background:var(--card); color:#fff; border:1px solid var(--line); }
+
+  .modal-bg{ position:fixed; inset:0; z-index:20; background:rgba(0,0,0,.6); display:none; align-items:flex-end; justify-content:center; }
+  .modal-bg.open{ display:flex; }
+  .modal{ width:100%; max-width:560px; max-height:92vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:16px 16px 0 0; padding:20px 18px calc(18px + env(safe-area-inset-bottom)); }
+  @media (min-width:640px){ .modal-bg{ align-items:center; } .modal{ border-radius:16px; } }
+  .modal h2{ font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:30px; color:#fff; margin:0 0 12px; letter-spacing:.02em; }
+  .field{ display:block; margin-bottom:10px; }
+  .field span{ display:block; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--smoke-dim); margin-bottom:5px; }
+  .field input{ width:100%; padding:11px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:#fff; font-size:16px; font-family:'Inter',sans-serif; outline:none; }
+  .field input:focus{ border-color:var(--ember-dim); }
+  pre{ background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px; font:12.5px/1.55 'JetBrains Mono',monospace; color:var(--smoke); white-space:pre-wrap; margin:6px 0 14px; max-height:38vh; overflow:auto; }
+  .actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .actions .btn-wa{ grid-column:1 / -1; }
+  .toast{ position:fixed; left:50%; bottom:100px; transform:translateX(-50%); background:#fff; color:#1a1512; font-weight:600; font-size:13.5px; padding:9px 14px; border-radius:999px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:30; }
+  .toast.show{ opacity:1; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="eyebrow"><span>Cachimba Horizon · Pedidos</span><a href="./">← Ver sabores</a></div>
+  <h1>Pedido de <span>tabaco</span></h1>
+  <p class="subtitle">Elige los gramos de cada tabaco que quieras pedir. Al darle a OK se genera el pedido en .txt listo para mandar por WhatsApp.</p>
+
+  <div class="controls">
+    <input id="q" class="search" type="search" placeholder="Buscar tabaco, marca o sabor…" autocomplete="off">
+    <div id="tabs" class="tabs"></div>
+  </div>
+
+  <div id="out"></div>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="summary"><b id="sumTitle">Sin tabacos</b><small id="sumSub">Elige gramos en la lista</small></div>
+    <button id="clear" class="btn btn-ghost" title="Vaciar pedido">Vaciar</button>
+    <button id="ok" class="btn btn-ok" disabled>OK</button>
+  </div>
+</div>
+
+<div id="modal" class="modal-bg">
+  <div class="modal">
+    <h2>Tu pedido</h2>
+    <label class="field"><span>Nombre / local (opcional)</span><input id="who" type="text" placeholder="Ej. Horizon Sanse"></label>
+    <label class="field"><span>Teléfono WhatsApp del proveedor (opcional)</span><input id="phone" type="tel" inputmode="tel" placeholder="Ej. 34600111222"></label>
+    <pre id="preview"></pre>
+    <div class="actions">
+      <button id="wa" class="btn btn-wa">Enviar por WhatsApp</button>
+      <button id="txt" class="btn btn-sec">Compartir / bajar .txt</button>
+      <button id="copy" class="btn btn-sec">Copiar texto</button>
+    </div>
+    <button id="close" class="btn btn-ghost" style="width:100%;margin-top:8px">Seguir editando</button>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const DB_FILE = "tabacos.json";
+const ORDER_KEY = "horizonPedido_v1";   // { [id]: gramos }
+const PREFS_KEY = "horizonPedidoPrefs"; // { who, phone }
+const GRAMS = [50, 100, 150, 200];
+const FAMS = [
+  { key:"afrutado",   label:"Afrutado" },
+  { key:"reposteria", label:"Repostería" },
+  { key:"citricos",   label:"Cítricos" },
+  { key:"especiado",  label:"Especiado" },
+  { key:"otros",      label:"Otros" },
+];
+const FAM_LABEL = Object.fromEntries(FAMS.map(f => [f.key, f.label]));
+
+let items = [];
+let order = load(ORDER_KEY) || {};
+let prefs = load(PREFS_KEY) || {};
+let tab = "todos", query = "";
+
+const $ = id => document.getElementById(id);
+function load(k){ try{ return JSON.parse(localStorage.getItem(k) || "null"); }catch(e){ return null; } }
+function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+async function init(){
+  try{
+    const res = await fetch(DB_FILE + "?v=" + Date.now(), { cache:"no-store" });
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    items = (Array.isArray(data) ? data : []).filter(x => x && x.tabaco).map(x => ({
+      id: String(x.id),
+      tabaco: String(x.tabaco).trim(),
+      marca: String(x.marca || "").trim(),
+      sabor: String(x.sabor || "").trim(),
+      familia: FAM_LABEL[x.familia] ? x.familia : "otros",
+    }));
+  }catch(e){
+    $("out").innerHTML = `<div class="empty">No se ha podido cargar la lista de tabacos.<br>Abre la página desde GitHub Pages.</div>`;
+    return;
+  }
+  // quita del pedido guardado tabacos que ya no existan
+  const ids = new Set(items.map(i => i.id));
+  for (const k of Object.keys(order)) if (!ids.has(k) || !GRAMS.includes(order[k])) delete order[k];
+  save(ORDER_KEY, order);
+
+  $("who").value = prefs.who || "";
+  $("phone").value = prefs.phone || "";
+  renderTabs(); render(); updateBar();
+}
+
+function renderTabs(){
+  const count = { todos: items.length, pedido: Object.keys(order).length };
+  items.forEach(i => count[i.familia] = (count[i.familia] || 0) + 1);
+  const tabs = [{ key:"todos", label:"Todos" }, ...FAMS.filter(f => count[f.key]), { key:"pedido", label:"En el pedido" }];
+  $("tabs").innerHTML = tabs.map(t => `
+    <button class="tab ${t.key === tab ? "active" : ""}" data-tab="${t.key}">
+      ${FAM_LABEL[t.key] ? `<span class="dot c-${t.key}"></span>` : ""}${t.label} <span class="n">${count[t.key] || 0}</span>
+    </button>`).join("");
+}
+
+function render(){
+  const q = norm(query);
+  const rows = items.filter(i => {
+    if (tab === "pedido" && !order[i.id]) return false;
+    if (FAM_LABEL[tab] && i.familia !== tab) return false;
+    return !q || [i.tabaco, i.marca, i.sabor].some(v => norm(v).includes(q));
+  });
+  if (!rows.length){
+    $("out").innerHTML = `<div class="empty">${tab === "pedido" ? "Todavía no has añadido nada al pedido." : "No hay tabacos con esa búsqueda."}</div>`;
+    return;
+  }
+  let html = "";
+  for (const f of FAMS){
+    const g = rows.filter(r => r.familia === f.key).sort((a, b) => a.tabaco.localeCompare(b.tabaco, "es"));
+    if (!g.length) continue;
+    html += `<div class="group-title"><span class="dot c-${f.key}"></span>${f.label} · ${g.length}</div><div class="list">`;
+    html += g.map(i => {
+      const v = order[i.id] || 0;
+      return `<div class="item ${v ? "on" : ""}" data-id="${esc(i.id)}">
+        <div class="info">
+          <div><span class="name">${esc(i.tabaco)}</span>${i.marca ? `<span class="marca">${esc(i.marca)}</span>` : ""}</div>
+          ${i.sabor ? `<div class="sabor">${esc(i.sabor)}</div>` : ""}
+        </div>
+        <div class="grams"><select aria-label="Gramos de ${esc(i.tabaco)}">
+          <option value="0">— g</option>
+          ${GRAMS.map(n => `<option value="${n}" ${n === v ? "selected" : ""}>${n} g</option>`).join("")}
+        </select></div>
+      </div>`;
+    }).join("");
+    html += `</div>`;
+  }
+  $("out").innerHTML = html;
+}
+
+function selected(){
+  return items.filter(i => order[i.id]).map(i => ({ ...i, g: order[i.id] }));
+}
+
+function updateBar(){
+  const sel = selected();
+  const total = sel.reduce((s, i) => s + i.g, 0);
+  $("sumTitle").textContent = sel.length ? `${sel.length} tabaco${sel.length > 1 ? "s" : ""}` : "Sin tabacos";
+  $("sumSub").textContent = sel.length ? `${fmtG(total)} en total` : "Elige gramos en la lista";
+  $("ok").disabled = !sel.length;
+  $("clear").style.display = sel.length ? "" : "none";
+}
+
+const fmtG = g => g >= 1000 ? `${(g / 1000).toLocaleString("es-ES", { maximumFractionDigits:2 })} kg` : `${g} g`;
+
+function buildText(){
+  const sel = selected();
+  const total = sel.reduce((s, i) => s + i.g, 0);
+  const d = new Date();
+  const fecha = d.toLocaleDateString("es-ES", { day:"2-digit", month:"2-digit", year:"numeric" });
+  const who = $("who").value.trim();
+  let t = `PEDIDO DE TABACO — HORIZON\n${fecha}${who ? " · " + who : ""}\n`;
+  for (const f of FAMS){
+    const g = sel.filter(i => i.familia === f.key).sort((a, b) => a.tabaco.localeCompare(b.tabaco, "es"));
+    if (!g.length) continue;
+    t += `\n${f.label.toUpperCase()}\n`;
+    g.forEach(i => { t += `- ${i.tabaco}${i.marca ? " (" + i.marca + ")" : ""}: ${i.g} g\n`; });
+  }
+  t += `\nTOTAL: ${sel.length} tabaco${sel.length > 1 ? "s" : ""} · ${fmtG(total)}\n`;
+  return t;
+}
+
+function fileName(){
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  return `pedido-horizon-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.txt`;
+}
+
+function toast(msg){
+  const el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+function savePrefs(){
+  prefs = { who: $("who").value.trim(), phone: $("phone").value.trim() };
+  save(PREFS_KEY, prefs);
+  $("preview").textContent = buildText();
+}
+
+/* ---------- eventos ---------- */
+$("q").addEventListener("input", e => { query = e.target.value; render(); });
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]"); if (!b) return;
+  tab = b.dataset.tab; renderTabs(); render();
+});
+$("out").addEventListener("change", e => {
+  if (e.target.tagName !== "SELECT") return;
+  const row = e.target.closest(".item"); const id = row.dataset.id;
+  const v = Number(e.target.value);
+  if (v) order[id] = v; else delete order[id];
+  row.classList.toggle("on", !!v);
+  save(ORDER_KEY, order); updateBar(); renderTabs();
+  if (tab === "pedido" && !v) render();
+});
+$("clear").addEventListener("click", () => {
+  if (!confirm("¿Vaciar todo el pedido?")) return;
+  order = {}; save(ORDER_KEY, order); renderTabs(); render(); updateBar();
+});
+$("ok").addEventListener("click", () => {
+  $("preview").textContent = buildText();
+  $("modal").classList.add("open");
+});
+$("close").addEventListener("click", () => $("modal").classList.remove("open"));
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") $("modal").classList.remove("open"); });
+$("who").addEventListener("input", savePrefs);
+$("phone").addEventListener("input", savePrefs);
+
+$("wa").addEventListener("click", () => {
+  const phone = $("phone").value.replace(/\D/g, "");
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(buildText())}`;
+  window.open(url, "_blank");
+});
+
+$("txt").addEventListener("click", async () => {
+  const text = buildText();
+  const file = new File([text], fileName(), { type:"text/plain" });
+  if (navigator.canShare && navigator.canShare({ files:[file] })){
+    try{ await navigator.share({ files:[file], title:"Pedido Horizon" }); return; }
+    catch(e){ if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(file); a.download = fileName();
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast("Archivo .txt descargado");
+});
+
+$("copy").addEventListener("click", async () => {
+  try{ await navigator.clipboard.writeText(buildText()); toast("Pedido copiado"); }
+  catch(e){ toast("No se pudo copiar"); }
+});
+
+init();
+</script>
+</body>
+</html>
