@@ -9,7 +9,7 @@
   {
     "id": 2,
     "tabaco": "Blue Yellow",
-    "marca": "",
+    "marca": "Adalya",
     "sabor": "Arándanos frío",
     "familia": "afrutado"
   },
@@ -37,14 +37,14 @@
   {
     "id": 6,
     "tabaco": "Filomena",
-    "marca": "",
+    "marca": "Dozaj",
     "sabor": "Frutos rojos con hielo",
     "familia": "afrutado"
   },
   {
     "id": 7,
     "tabaco": "Big Blue",
-    "marca": "",
+    "marca": "Al-Fahker",
     "sabor": "Arándano (blueberry)",
     "familia": "afrutado"
   },
@@ -163,7 +163,7 @@
   {
     "id": 24,
     "tabaco": "Smurf Daddy",
-    "marca": "",
+    "marca": "Holster",
     "sabor": "Chicle de frambuesa",
     "familia": "afrutado"
   },
@@ -226,7 +226,7 @@
   {
     "id": 33,
     "tabaco": "Galactic",
-    "marca": "",
+    "marca": "Dumanji",
     "sabor": "Leche condensada",
     "familia": "reposteria"
   },
@@ -240,7 +240,7 @@
   {
     "id": 35,
     "tabaco": "Moon Dream",
-    "marca": "",
+    "marca": "Adalya",
     "sabor": "Canela",
     "familia": "reposteria"
   },
@@ -254,7 +254,7 @@
   {
     "id": 37,
     "tabaco": "Wake Up",
-    "marca": "",
+    "marca": "Forever Gold",
     "sabor": "Gofre",
     "familia": "reposteria"
   },
@@ -268,7 +268,7 @@
   {
     "id": 39,
     "tabaco": "Kekoko",
-    "marca": "",
+    "marca": "Forever Gold",
     "sabor": "Coco",
     "familia": "reposteria"
   },
@@ -289,7 +289,7 @@
   {
     "id": 42,
     "tabaco": "Ringle Rangle",
-    "marca": "",
+    "marca": "Al-Waha",
     "sabor": "Amargo",
     "familia": "citricos"
   },
@@ -310,14 +310,14 @@
   {
     "id": 45,
     "tabaco": "Lambada",
-    "marca": "",
+    "marca": "Dozaj",
     "sabor": "Gofre caramelo",
     "familia": "reposteria"
   },
   {
     "id": 46,
     "tabaco": "Tinky Winky",
-    "marca": "",
+    "marca": "Adalya",
     "sabor": "Pomelo, lima, maracuyá, menta",
     "familia": "citricos"
   },
@@ -345,28 +345,28 @@
   {
     "id": 50,
     "tabaco": "Red Code",
-    "marca": "",
+    "marca": "Forever Gold",
     "sabor": "Chocolate",
     "familia": "reposteria"
   },
   {
     "id": 51,
-    "tabaco": "Bacon",
-    "marca": "",
-    "sabor": "Bacón",
+    "tabaco": "Smokey Dokey",
+    "marca": "Hookain",
+    "sabor": "Bacon",
     "familia": "otros"
   },
   {
     "id": 52,
     "tabaco": "MM",
-    "marca": "",
+    "marca": "Adalya",
     "sabor": "Floral",
     "familia": "otros"
   },
   {
     "id": 53,
     "tabaco": "Pan Raas",
-    "marca": "",
+    "marca": "Afzal",
     "sabor": "Especiados",
     "familia": "especiado"
   },
@@ -387,14 +387,14 @@
   {
     "id": 56,
     "tabaco": "Tornado",
-    "marca": "",
+    "marca": "Al-Waha",
     "sabor": "Especiados",
     "familia": "especiado"
   },
   {
     "id": 57,
     "tabaco": "Masala",
-    "marca": "",
+    "marca": "Al-Waha",
     "sabor": "Especiados",
     "familia": "especiado"
   },
@@ -408,7 +408,7 @@
   {
     "id": 59,
     "tabaco": "Land of Fire",
-    "marca": "",
+    "marca": "Dozaj",
     "sabor": "Café y Whiskey",
     "familia": "especiado"
   },
@@ -499,7 +499,7 @@
   {
     "id": 72,
     "tabaco": "space x",
-    "marca": "",
+    "marca": "Tangiers",
     "sabor": "pera",
     "familia": "afrutado"
   },
@@ -534,7 +534,7 @@
   {
     "id": 77,
     "tabaco": "summer basket",
-    "marca": "",
+    "marca": "Blackburn",
     "sabor": "sandía frambuesa y naranja",
     "familia": "afrutado"
   },
