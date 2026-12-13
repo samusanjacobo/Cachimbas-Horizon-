@@ -498,9 +498,9 @@
   },
   {
     "id": 72,
-    "tabaco": "space x",
-    "marca": "Tangiers",
-    "sabor": "pera",
+    "tabaco": "Thrilla in manilla negro",
+    "marca": "Revoshi",
+    "sabor": "pera especiada",
     "familia": "afrutado"
   },
   {
@@ -551,5 +551,12 @@
     "marca": "Blessed",
     "sabor": "Uva negra",
     "familia": "otros"
+  },
+  {
+    "id": 80,
+    "tabaco": "Ragnar",
+    "marca": "Revoshi",
+    "sabor": "Melón",
+    "familia": "afrutado"
   }
 ]
