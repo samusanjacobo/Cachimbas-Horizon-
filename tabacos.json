@@ -492,7 +492,7 @@
   {
     "id": 71,
     "tabaco": "Rakka",
-    "marca": "Rakka",
+    "marca": "Forever Gold",
     "sabor": "arroz con leche",
     "familia": "reposteria"
   },
@@ -557,6 +557,13 @@
     "tabaco": "Ragnar",
     "marca": "Revoshi",
     "sabor": "Melón",
+    "familia": "afrutado"
+  },
+  {
+    "id": 81,
+    "tabaco": "Soleiro Spliff",
+    "marca": "Hookain",
+    "sabor": "Fruta de la pasión, Mango, Vainilla, Maracuyá",
     "familia": "afrutado"
   }
 ]
