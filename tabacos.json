@@ -565,5 +565,26 @@
     "marca": "Hookain",
     "sabor": "Fruta de la pasión, Mango, Vainilla, Maracuyá",
     "familia": "afrutado"
+  },
+  {
+    "id": 82,
+    "tabaco": "skimo loka",
+    "marca": "revoshi",
+    "sabor": "cocacola",
+    "familia": "afrutado"
+  },
+  {
+    "id": 83,
+    "tabaco": "r-gasm negro",
+    "marca": "dozaj",
+    "sabor": "lima limon",
+    "familia": "citricos"
+  },
+  {
+    "id": 84,
+    "tabaco": "max negro",
+    "marca": "Dozaj",
+    "sabor": "mango",
+    "familia": "afrutado"
   }
 ]
