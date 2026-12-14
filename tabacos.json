@@ -586,5 +586,19 @@
     "marca": "Dozaj",
     "sabor": "mango",
     "familia": "afrutado"
+  },
+  {
+    "id": 85,
+    "tabaco": "bono",
+    "marca": "",
+    "sabor": "kinder bueno",
+    "familia": "reposteria"
+  },
+  {
+    "id": 86,
+    "tabaco": "green t",
+    "marca": "Blackburn",
+    "sabor": "te verde",
+    "familia": "especiado"
   }
 ]
